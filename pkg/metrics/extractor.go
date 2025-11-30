@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"regexp"
 	"strings"
+	"strconv"
 )
 
 var matchFirstCap = regexp.MustCompile("(.)([A-Z][a-z]+)")
@@ -31,7 +32,11 @@ func normalize(incoming map[string]any) map[string]any {
 		case float64:
 			normalized[toSnakeCase(k)] = x
 		case string:
-			normalized[toSnakeCase(k)] = x
+            if fVal, err := strconv.ParseFloat(x, 64); err == nil {
+                normalized[toSnakeCase(k)] = fVal
+            } else {
+                normalized[toSnakeCase(k)] = x
+            }
 		case map[string]any:
 			converted := normalize(x)
 			for k1, v := range converted {

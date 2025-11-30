@@ -18,7 +18,8 @@ func TestExtract(t *testing.T) {
     "DeviceName": "nas_outlet",
     "DeviceName-alias": "outlet",
     "Topic": "nas-outlet",
-    "SaveData": 1
+    "SaveData": 1,
+    "Power": "1"
   },
   "StatusSTS": {
     "UptimeSec": 1923,
@@ -33,6 +34,10 @@ func TestExtract(t *testing.T) {
 `
 
 	extracted := Extract([]byte(json))
+
+	if extracted["status_power"] != 1. {
+		t.Fatalf("wrong value: %s", extracted["status_power"])
+	}
 
 	if extracted["status_sts_wifi_ap"] != 1. {
 		t.Fatalf("wrong value: %s", extracted["status_sts_wifi_ap"])
